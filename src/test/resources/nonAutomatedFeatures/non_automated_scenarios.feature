@@ -5,6 +5,14 @@ Feature:
   Episode ID Format and Metadata Consistency
   Timestamp Format and Timezone Consistency
 
+  Scenario: Schedule should not be null or Empty
+  Scenario: Channel should not be null or Empty
+  Scenario: Elements should not be null or Empty
+  Scenario: Episodes should not be null or Empty
+  Scenario: Verify Channel properties and values
+  Scenario: the schedule should contain exactly 5 elements
+  Scenario: all schedule elements should have valid episode information
+
   Scenario: Validate programme durations are within acceptable ranges
     Given I retrieve the schedule data from the RMS API
     When I calculate each programme duration

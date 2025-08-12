@@ -76,4 +76,40 @@ public class ScheduleDataSteps {
         }
         validator.validateTransmissionTimeOrdering(response, startField, endField);
     }
+
+//     Additional model-based validation steps
+    @Then("the schedule should contain exactly {int} elements")
+    public void the_schedule_should_contain_exactly_elements(int expectedCount) {
+        if (response == null) {
+            response = SharedContext.getResponse();
+        }
+        if (scheduleResponse == null) {
+            scheduleResponse = apiClient.parseScheduleResponse(response);
+        }
+
+        Assert.assertNotNull("Schedule response should not be null", scheduleResponse);
+        int actualCount = scheduleResponse.getSchedule().getElements().size();
+        Assert.assertEquals("Expected " + expectedCount + " elements but found: " + actualCount,
+                expectedCount, actualCount);
+    }
+
+    @Then("all schedule elements should have valid episode information")
+    public void all_schedule_elements_should_have_valid_episode_information() {
+        if (response == null) {
+            response = SharedContext.getResponse();
+        }
+        if (scheduleResponse == null) {
+            scheduleResponse = apiClient.parseScheduleResponse(response);
+        }
+
+        Assert.assertNotNull("Schedule response should not be null", scheduleResponse);
+
+        scheduleResponse.getSchedule().getElements().forEach(element -> {
+            Assert.assertNotNull("Episode should not be null", element.getEpisode());
+            Assert.assertNotNull("Episode ID should not be null", element.getEpisode().getId());
+            Assert.assertNotNull("Episode title should not be null", element.getEpisode().getTitle());
+            Assert.assertNotNull("Episode type should not be null", element.getEpisode().getType());
+        });
+    }
+
 }

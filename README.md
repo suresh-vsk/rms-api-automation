@@ -66,3 +66,18 @@ mvn clean test verify
 
 - `GET /ibltest` - Schedule data retrieval
 - `GET /ibltest/{invalid-path}` - Error handling validation
+
+
+============================ Latest Changes =============================================
+
+# Run all RMS schedule validation tests
+mvn test -Dtest=RMSScheduleTestRunner
+
+# Run with specific tags if you add them to scenarios
+mvn test -Dtest=RMSScheduleTestRunner -Dcucumber.filter.tags="@api"
+
+# Generate detailed reports
+mvn test -Dtest=RMSScheduleTestRunner -Dcucumber.plugin="pretty,html:target/cucumber-reports"
+
+# Override baseURL in pipeline
+mvn test -Drms.api.base.url=https://staging-api.io/api/RMSTest
